@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Valentine 💖</title>
+
+<style>
+body{
+  background:black;
+  text-align:center;
+  font-family:Arial;
+}
+
+.card{
+  margin-top:100px;
+}
+
+button{
+  padding:15px 40px;
+  border:none;
+  border-radius:15px;
+  margin:10px;
+  cursor:pointer;
+  transition:transform 0.2s;
+  font-size:20px;
+}
+
+#yes{ background:#4CAF50; color:white; }
+#no{ background:#f44336; color:white; position:absolute; }
+
+.heart{
+  position:absolute;
+  color:pink;
+  animation:float 4s linear infinite;
+}
+
+@keyframes float{
+  0%{ transform:translateY(0); opacity:1; }
+  100%{ transform:translateY(-800px); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b2b2e86d5.mp3">
+</audio>
+
+<div class="card">
+<h1 style="color:white">Will you be my Valentine's? 💕</h1>
+<button id="yes" onclick="yesClicked()">Yes</button>
+<button id="no" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+let yesSize = 20;
+
+function yesClicked(){
+  yesSize += 10;
+  document.getElementById('yes').style.fontSize = yesSize + 'px';
+
+  if(yesSize > 80){
+    document.body.innerHTML =
+      '<h1 style="color:white;font-size:50px">YAYYYY 💖💖💖</h1>';
+
+    for(let i=0;i<50;i++) createHeart();
+  }
+}
+
+function moveNo(){
+  const no = document.getElementById('no');
+  const x = Math.random()*window.innerWidth*0.7;
+  const y = Math.random()*window.innerHeight*0.7;
+  no.style.left = x + 'px';
+  no.style.top = y + 'px';
+}
+
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '💖';
+  heart.style.left = Math.random()*100 + 'vw';
+  heart.style.top = '100vh';
+  heart.style.fontSize = (Math.random()*20+20)+'px';
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
